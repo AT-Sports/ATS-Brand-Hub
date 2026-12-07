@@ -30,6 +30,15 @@ const INDEX: SearchItem[] = [
   { label: 'Co-branding rules', id: 'cobranding', kind: 'Resource', hint: 'Partner use' },
   { label: 'Fonts', id: 'typography', kind: 'Resource' },
   { label: 'Templates', id: 'assets', kind: 'Resource' },
+  { label: 'Logos', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Sales sheets', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Brochures', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Promo videos', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Installation videos', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Technical documents', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Educational library', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Website & digital tools', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
+  { label: 'Media assets', id: 'resources', kind: 'Resource', hint: 'Resource Center' },
 ]
 
 export function SiteSearch({

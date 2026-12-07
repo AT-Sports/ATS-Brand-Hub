@@ -55,6 +55,7 @@ export type SectionId =
   | 'cobranding'
   | 'photography'
   | 'assets'
+  | 'resources'
   | 'faq'
 
 /** Every section — the full partner experience. */
@@ -85,6 +86,24 @@ export const PUBLIC_SECTIONS: SectionId[] = [
   'color',
   'typography',
   'assets',
+]
+
+/**
+ * Fieldr edition: the full partner experience, with the Resource Center
+ * replacing the four-card Asset Library.
+ */
+export const FIELDR_SECTIONS: SectionId[] = [
+  'hero',
+  'welcome',
+  'foundation',
+  'kits',
+  'logo',
+  'color',
+  'typography',
+  'cobranding',
+  'photography',
+  'resources',
+  'faq',
 ]
 
 export type Edition = {
@@ -244,6 +263,55 @@ export const COURTINA_EDITION: Edition = {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Fieldr Edition — served at `/fieldr`                                       */
+/* -------------------------------------------------------------------------- */
+
+export const FIELDR_EDITION: Edition = {
+  slug: 'fieldr',
+  partnerName: 'Fieldr',
+  audience: 'partner',
+  passwordEnvVar: 'FIELDR_ACCESS_PASSWORD',
+  sections: FIELDR_SECTIONS,
+  bilingual: false,
+  secondaryLocale: 'ja',
+
+  heroEyebrow: { en: 'Official Brand Portal' },
+  heroTitle: { en: 'AT Sports Brand Hub' },
+  heroSubtitle: { en: 'Fieldr Edition — India & Middle East' },
+  heroLead: [
+    {
+      emphasis: true,
+      text: {
+        en: 'AT Sports is a manufacturer of professional sports surfacing systems trusted by contractors, distributors, and facilities around the world.',
+      },
+    },
+    {
+      text: {
+        en: 'This edition is maintained for Fieldr Sports, AT Sports\u2019 distribution partner for India and the Middle East. It brings together the brand standards and the Resource Center: every approved logo, sales sheet, brochure, video, technical document, and tool needed to launch and grow AT Sports in the region.',
+      },
+    },
+  ],
+
+  welcomeIntro: {
+    en: 'This Brand Hub is the single source of truth for the AT Sports brand in India and the Middle East. Every logo, product description, color, resource, and positioning statement has been approved by the AT Sports Marketing Department to ensure a consistent experience across every market.',
+  },
+
+  sidebarNote: {
+    en: 'Fieldr Edition. Always work from the live version.',
+  },
+
+  footerNote: {
+    en: 'AT Sports Brand Hub — Fieldr Edition, India & Middle East.\nMaintained by AT Sports Marketing Department and updated as the brand evolves — always work from the live version.',
+  },
+
+  meta: {
+    title: 'AT Sports Brand Hub — Fieldr Edition (India & Middle East)',
+    description:
+      'Approved AT Sports brand standards and the partner Resource Center for Fieldr Sports, India and the Middle East.',
+  },
+}
+
+/* -------------------------------------------------------------------------- */
 /* Public Edition — served at `/`                                             */
 /* -------------------------------------------------------------------------- */
 
@@ -299,4 +367,5 @@ export const EDITIONS = {
   public: PUBLIC_EDITION,
   partner: PARTNER_EDITION,
   courtina: COURTINA_EDITION,
+  fieldr: FIELDR_EDITION,
 } satisfies Record<string, Edition>
