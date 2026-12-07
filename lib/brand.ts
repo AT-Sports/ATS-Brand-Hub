@@ -109,6 +109,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'cobranding', label: 'Co-Branding & Partner Use' },
   { id: 'photography', label: 'Photography' },
   { id: 'assets', label: 'Asset Library' },
+  { id: 'resources', label: 'Resource Center' },
   { id: 'faq', label: 'FAQ' },
 ]
 
