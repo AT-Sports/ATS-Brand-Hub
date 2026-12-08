@@ -49,7 +49,7 @@ export function EditionAccessScreen({ slug }: { slug: string }) {
                 <Lock className="size-5" />
               </span>
             )}
-            <h1 className="text-2xl font-bold text-navy">
+            <h1 className="mt-3.5 text-2xl font-bold text-navy">
               AT Sports Brand Hub
             </h1>
             <p className="font-mono text-xs font-semibold tracking-widest text-sky uppercase">
