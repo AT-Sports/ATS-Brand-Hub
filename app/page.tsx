@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { BrandHub } from '@/components/brand-hub'
 import { FIELDR_EDITION, PUBLIC_EDITION } from '@/lib/editions'
 
@@ -15,5 +16,6 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
-  return <BrandHub edition={edition} />
+  if (edition === FIELDR_EDITION) redirect('/fieldr')
+  return <BrandHub edition={PUBLIC_EDITION} />
 }

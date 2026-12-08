@@ -25,11 +25,10 @@ import {
   RESOURCE_CATEGORIES,
   RESOURCE_LINES,
   RESOURCE_REQUEST_EMAIL,
-  resourcesForEdition,
   type Resource,
   type ResourceCategory,
   type ResourceLine,
-} from '@/lib/resources'
+} from '@/lib/resource-display'
 
 const CATEGORY_ICONS: Record<
   ResourceCategory,
@@ -239,8 +238,7 @@ function ResourceCard({
   )
 }
 
-export function ResourceCenter({ edition }: { edition: Edition }) {
-  const all = useMemo(() => resourcesForEdition(edition.slug), [edition.slug])
+export function ResourceCenter({ edition, resources: all }: { edition: Edition; resources: Resource[] }) {
   const [category, setCategory] = useState<ResourceCategory | 'all'>('all')
   const [line, setLine] = useState<ResourceLine | 'all'>('all')
   const [query, setQuery] = useState('')
