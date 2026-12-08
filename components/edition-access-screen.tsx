@@ -25,22 +25,22 @@ export function EditionAccessScreen({ slug }: { slug: string }) {
     <main className="flex min-h-screen w-full items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         <div className="flex justify-center">
-          {slug === 'fieldr' ? (
-            <Image src="/logos/fieldr-logo-white-crop.png" alt="Fieldr" width={3117} height={706} sizes="208px" className="h-auto w-52" priority />
-          ) : (
-            <LogoTile
-              file="at-sports-white.svg"
-              alt="AT Sports"
-              className="w-44 [&>div]:aspect-auto [&>div]:h-16 [&>div]:border-0 [&>div]:bg-transparent [&>div]:p-0"
-            />
-          )}
+          <LogoTile
+            file="at-sports-white.svg"
+            alt="AT Sports"
+            className="w-44 [&>div]:aspect-auto [&>div]:h-16 [&>div]:border-0 [&>div]:bg-transparent [&>div]:p-0"
+          />
         </div>
 
         <div className="mt-8 rounded-lg border border-border bg-black/40 p-8 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-3 text-center">
-            <span className="flex size-11 items-center justify-center rounded-full bg-sky/15 text-sky">
-              <Lock className="size-5" />
-            </span>
+            {slug === 'fieldr' ? (
+              <Image src="/logos/fieldr-logo-white-crop.png" alt="Fieldr" width={3117} height={706} sizes="176px" className="h-auto w-44" priority />
+            ) : (
+              <span className="flex size-11 items-center justify-center rounded-full bg-sky/15 text-sky">
+                <Lock className="size-5" />
+              </span>
+            )}
             <h1 className="text-2xl font-bold text-navy">
               AT Sports Brand Hub
             </h1>
