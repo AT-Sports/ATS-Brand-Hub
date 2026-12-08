@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import Image from 'next/image'
 import { Lock } from 'lucide-react'
 import {
   submitEditionPassword,
@@ -33,10 +34,22 @@ export function EditionAccessScreen({ slug }: { slug: string }) {
 
         <div className="mt-8 rounded-lg border border-border bg-black/40 p-8 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-3 text-center">
-            <span className="flex size-11 items-center justify-center rounded-full bg-sky/15 text-sky">
-              <Lock className="size-5" />
-            </span>
-            <h1 className="text-2xl font-bold text-navy">
+            {slug === 'fieldr' ? (
+              <Image
+                src="/logos/fieldr-logo-white-crop.png"
+                alt="Fieldr"
+                width={3117}
+                height={706}
+                sizes="176px"
+                className="h-auto w-44 max-w-full"
+                priority
+              />
+            ) : (
+              <span className="flex size-11 items-center justify-center rounded-full bg-sky/15 text-sky">
+                <Lock className="size-5" />
+              </span>
+            )}
+            <h1 className="mt-3.5 text-2xl font-bold text-navy">
               AT Sports Brand Hub
             </h1>
             <p className="font-mono text-xs font-semibold tracking-widest text-sky uppercase">
