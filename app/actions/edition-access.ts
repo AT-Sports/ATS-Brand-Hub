@@ -1,6 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { editionAttempt } from '@/lib/edition-attempts'
 import { EDITIONS } from '@/lib/editions'
 import { unlockEdition, verifyEditionPassword } from '@/lib/edition-access'
 
@@ -27,6 +28,10 @@ export async function submitEditionPassword(
   if (!password) {
     return { error: 'Please enter your password.' }
   }
+
+  const attempt = await editionAttempt(slug)
+  if (attempt === 'limited') return { error: 'Too many attempts. Try again in 15 minutes.' }
+  if (attempt !== 'allow') return { error: 'Sign-in is temporarily unavailable. Please try again later.' }
 
   if (!verifyEditionPassword(edition, password)) {
     return { error: 'Incorrect password. Please try again.' }

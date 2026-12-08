@@ -9,6 +9,7 @@ import { Typography } from '@/components/sections/typography'
 import { CoBranding } from '@/components/sections/cobranding'
 import { Photography } from '@/components/sections/photography'
 import { AssetLibrary } from '@/components/sections/asset-library'
+import { resourcesForEdition } from '@/lib/resources'
 import { ResourceCenter } from '@/components/sections/resource-center'
 import { Faq } from '@/components/sections/faq'
 import { SiteFooter } from '@/components/sections/site-footer'
@@ -37,7 +38,7 @@ export function BrandHub({ edition }: { edition: Edition }) {
         {show('cobranding') && <CoBranding />}
         {show('photography') && <Photography />}
         {show('assets') && <AssetLibrary audience={edition.audience} />}
-        {show('resources') && <ResourceCenter edition={edition} />}
+        {show('resources') && <ResourceCenter edition={edition} resources={resourcesForEdition(edition.slug)} />}
         {show('faq') && <Faq />}
         <SiteFooter edition={edition} />
       </main>
