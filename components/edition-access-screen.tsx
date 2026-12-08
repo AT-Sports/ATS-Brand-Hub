@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import Image from 'next/image'
 import { Lock } from 'lucide-react'
 import {
   submitEditionPassword,
@@ -24,11 +25,15 @@ export function EditionAccessScreen({ slug }: { slug: string }) {
     <main className="flex min-h-screen w-full items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         <div className="flex justify-center">
-          <LogoTile
-            file="at-sports-white.svg"
-            alt="AT Sports"
-            className="w-44 [&>div]:aspect-auto [&>div]:h-16 [&>div]:border-0 [&>div]:bg-transparent [&>div]:p-0"
-          />
+          {slug === 'fieldr' ? (
+            <Image src="/logos/fieldr-logo-white-crop.png" alt="Fieldr" width={3117} height={706} sizes="208px" className="h-auto w-52" priority />
+          ) : (
+            <LogoTile
+              file="at-sports-white.svg"
+              alt="AT Sports"
+              className="w-44 [&>div]:aspect-auto [&>div]:h-16 [&>div]:border-0 [&>div]:bg-transparent [&>div]:p-0"
+            />
+          )}
         </div>
 
         <div className="mt-8 rounded-lg border border-border bg-black/40 p-8 backdrop-blur-sm">
