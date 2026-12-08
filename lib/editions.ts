@@ -151,6 +151,13 @@ export type Edition = {
   /** Opening paragraph of the Welcome section. */
   welcomeIntro: LocalizedText
 
+  /**
+   * Optional "What's in this hub" quick links rendered in the Welcome section.
+   * Each `href` is a section anchor. Editions without it keep the original
+   * Welcome layout unchanged.
+   */
+  hubGuide?: { title: string; body: string; href: `#${SectionId}` }[]
+
   /** Small note pinned to the bottom of the desktop sidebar. */
   sidebarNote: LocalizedText
 
@@ -282,19 +289,42 @@ export const FIELDR_EDITION: Edition = {
     {
       emphasis: true,
       text: {
-        en: 'AT Sports is a manufacturer of professional sports surfacing systems trusted by contractors, distributors, and facilities around the world.',
+        en: 'Everything Fieldr needs to represent AT Sports in India and the Middle East, in one place.',
       },
     },
     {
       text: {
-        en: 'This edition is maintained for Fieldr Sports, AT Sports\u2019 distribution partner for India and the Middle East. It brings together the brand standards and the Resource Center: every approved logo, sales sheet, brochure, video, technical document, and tool needed to launch and grow AT Sports in the region.',
+        en: 'Use this hub to learn the brand standards, apply the co-branding rules, and download current logos, sales sheets, brochures, videos, technical documents, and tools. Every item is approved by AT Sports Marketing and kept up to date, so always work from the live version.',
       },
     },
   ],
 
   welcomeIntro: {
-    en: 'This Brand Hub is the single source of truth for the AT Sports brand in India and the Middle East. Every logo, product description, color, resource, and positioning statement has been approved by the AT Sports Marketing Department to ensure a consistent experience across every market.',
+    en: 'Start with the co-branding rules, then use the Resource Center for every file you need. If something is missing or out of date, contact AT Sports Marketing.',
   },
+
+  hubGuide: [
+    {
+      title: 'Brand Foundation',
+      body: 'Who AT Sports is, our positioning, and how we sound.',
+      href: '#foundation',
+    },
+    {
+      title: 'Product Brand Kits',
+      body: 'Approved descriptions and messaging for Acrytech, CushionX, Faultline, and RollX.',
+      href: '#kits',
+    },
+    {
+      title: 'Co-Branding & Partner Use',
+      body: 'How the Fieldr and AT Sports brands appear together.',
+      href: '#cobranding',
+    },
+    {
+      title: 'Resource Center',
+      body: 'Current logos, sales sheets, brochures, videos, technical documents, and tools.',
+      href: '#resources',
+    },
+  ],
 
   sidebarNote: {
     en: 'Fieldr Edition. Always work from the live version.',
