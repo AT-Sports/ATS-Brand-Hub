@@ -41,14 +41,11 @@ export function EditionAccessScreen({ slug }: { slug: string }) {
                 <Lock className="size-5" />
               </span>
             )}
-            <h1 className="text-2xl font-bold text-navy">
+            <h1 className="mt-[13px] text-2xl font-bold text-navy">
               AT Sports Brand Hub
             </h1>
             <p className="font-mono text-xs font-semibold tracking-widest text-sky uppercase">
               Protected Partner Access
-            </p>
-            <p className="text-sm leading-relaxed text-ink/80">
-              Enter your password to access this Brand Hub.
             </p>
           </div>
 
